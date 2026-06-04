@@ -23,7 +23,7 @@ class DoctrineInvoiceRepository implements InvoiceRepositoryInterface
             ->from(Invoice::class, 'i')
             ->where('i.status = :invoice_status')
             ->andWhere('i.amount > :amount')
-            ->setParameter(':invoice_status', InvoiceStatus::NEW)
+            ->setParameter(':invoice_status', $invoiceStatus)
             ->setParameter(':amount', $amount)
             ->getQuery()
             ->getResult();

@@ -40,12 +40,14 @@ class DoctrineUserRepository implements UserRepositoryInterface
 
     public function getInactiveUsersEmails(): array
     {
-        return $this->entityManager->createQueryBuilder()
+        $rows = $this->entityManager->createQueryBuilder()
             ->select('u.email')
             ->from(User::class, 'u')
             ->where('u.isActive = false')
             ->getQuery()
-            ->getResult();
+            ->getScalarResult();
+
+        return array_column($rows, 'email');
     }
 
     public function save(User $user): void

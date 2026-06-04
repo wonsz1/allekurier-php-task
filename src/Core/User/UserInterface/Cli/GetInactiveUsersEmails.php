@@ -24,12 +24,6 @@ class GetInactiveUsersEmails extends Command
     {
         $inactiveUsersEmails = $this->bus->dispatch(new GetInactiveUsersEmailsQuery());
 
-        if (empty($inactiveUsersEmails)) {
-            $output->writeln('<info>Brak nieaktywnych użytkowników.</info>');
-            return Command::SUCCESS;
-        }
-
-        $output->writeln('<info>Lista e-maili nieaktywnych użytkowników:</info>');
         foreach ($inactiveUsersEmails as $userEmail) {
             $output->writeln($userEmail);
         }

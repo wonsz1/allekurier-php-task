@@ -14,12 +14,12 @@ doctrine:
                 is_bundle: false
                 type: annotation
                 dir: '%kernel.project_dir%/src/Core/Invoice/Domain'
-                prefix: App\Core\Invoice\Domain\Invoice
+                prefix: App\Core\Invoice\Domain
             User:
                 is_bundle: false
                 type: annotation
                 dir: '%kernel.project_dir%/src/Core/User/Domain'
-                prefix: App\Core\User\Domain\User
+                prefix: App\Core\User\Domain
 
 when@test:
     doctrine:

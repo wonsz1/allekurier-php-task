@@ -22,3 +22,17 @@ services:
 
   # add more service definitions when explicit configuration is needed
   # please note that last definitions always *replace* previous ones
+  App\Common\Mailer\MailerInterface:
+    alias: App\Common\Mailer\SMPTMailer
+
+  App\Core\Invoice\Domain\Repository\InvoiceRepositoryInterface:
+    alias: App\Core\Invoice\Infrastructure\Persistance\DoctrineInvoiceRepository
+
+  App\Core\User\Domain\Repository\UserRepositoryInterface:
+    alias: App\Core\User\Infrastructure\Persistance\DoctrineUserRepository
+
+  App\Core\Invoice\Domain\Notification\NotificationInterface:
+    alias: App\Core\Invoice\Infrastructure\Notification\Email\Mailer
+
+  App\Core\User\Domain\Notification\NotificationInterface:
+    alias: App\Core\User\Infrastructure\Notification\Email\Mailer
